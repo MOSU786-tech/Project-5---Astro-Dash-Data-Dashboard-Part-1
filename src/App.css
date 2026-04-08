@@ -1,0 +1,240 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(9, 42, 64, 0.88), rgba(11, 23, 48, 0.93));
+  border-right: 1px solid rgba(189, 216, 230, 0.25);
+  backdrop-filter: blur(4px);
+  padding: 26px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar h1 {
+  margin: 0 0 26px;
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 14px;
+}
+
+.sidebar a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 1.65rem;
+  border-radius: 12px;
+  padding: 8px 10px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar a:hover {
+  background: rgba(124, 210, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.main-content {
+  padding: 24px 24px 34px 0;
+  display: grid;
+  gap: 20px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(155deg, rgba(16, 42, 69, 0.8), rgba(9, 28, 53, 0.7));
+  border: 1px solid rgba(189, 216, 230, 0.25);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 22px rgba(5, 11, 24, 0.35);
+  animation: rise-in 0.5s ease both;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stat-card h2 {
+  margin: 8px 0 4px;
+  font-size: 2rem;
+}
+
+.stat-card p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.table-panel {
+  border: 1px solid rgba(189, 216, 230, 0.25);
+  border-radius: 18px;
+  background: rgba(8, 22, 42, 0.72);
+  backdrop-filter: blur(5px);
+  padding: 20px;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.controls input,
+.controls select {
+  border: 1px solid rgba(189, 216, 230, 0.35);
+  border-radius: 8px;
+  background: rgba(248, 253, 255, 0.95);
+  color: #102137;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+}
+
+.controls input {
+  min-width: 260px;
+  flex: 1;
+}
+
+.controls label {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.results-count {
+  margin: 0 0 10px;
+  color: var(--text-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+thead th {
+  text-align: left;
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(189, 216, 230, 0.3);
+  padding: 8px 6px;
+}
+
+tbody td {
+  color: #dceaf4;
+  border-bottom: 1px solid rgba(189, 216, 230, 0.14);
+  padding: 8px 6px;
+}
+
+.phase-pill {
+  background: rgba(124, 210, 255, 0.15);
+  border: 1px solid rgba(124, 210, 255, 0.35);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.status {
+  margin: 10px 0;
+  color: var(--text-main);
+}
+
+.status.error {
+  color: #ffb9a8;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(189, 216, 230, 0.25);
+  }
+
+  .sidebar nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sidebar a {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    align-items: stretch;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-panel {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 640px;
+  }
+}
