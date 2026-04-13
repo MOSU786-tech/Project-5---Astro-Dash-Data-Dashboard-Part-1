@@ -42,11 +42,11 @@ The following **stretch** features are implemented:
 
 Here is a walkthrough of implemented user stories:
 
-![Walkthrough](./Week-5-projec-4%20walkthrough.gif)
+![Walkthrough](./walkthrough.gif)
 
 GIFs animate automatically when the README is viewed in GitHub or VS Code preview.
 
-## Notes
+## Notes 
 
 - The moon phase value from the API is mapped to readable labels (New Moon, Full Moon, Waxing, Waning, etc.).
 - Summary cards update based on the currently filtered dataset.
